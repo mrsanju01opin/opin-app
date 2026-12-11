@@ -109,6 +109,7 @@ footer{text-align:center;color:#999;padding:25px;font-size:12px}
     <button onclick="closeCreateMenu()">Cancel</button>
   </div>
 </div>
+  <input type="file" id="photoInput" accept="image/*" hidden>
 <div id="feed"></div>
 </main>
 <footer>OPIN © 2026 · Your opinion. Your perspective.</footer>
@@ -185,7 +186,12 @@ function closeCreateMenu() {
 
 function chooseType(type) {
   closeCreateMenu();
-  alert(type + " selected");
+
+  if (type === "Photo") {
+    document.getElementById("photoInput").click();
+  } else {
+    alert(type + " feature coming soon");
+  }
 }
 render();
 </script>
