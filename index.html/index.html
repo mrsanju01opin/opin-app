@@ -173,7 +173,19 @@ function vote(i){
 if(selected[i]===undefined){alert("Please select an option first.");return;}
 posts[i].votes[selected[i]]++;
 localStorage.setItem("opin_vote_"+i,selected[i]);
-render();
+  render();
+}
+  function openCreateMenu() {
+  document.getElementById("createMenu").classList.add("show");
+}
+
+function closeCreateMenu() {
+  document.getElementById("createMenu").classList.remove("show");
+}
+
+function chooseType(type) {
+  closeCreateMenu();
+  alert(type + " selected");
 }
 render();
 </script>
