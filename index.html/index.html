@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPIN - Your Opinion Matters</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f8;color:#20202a;font-family:Arial,sans-serif}
+header{background:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0}
+.logo{font-size:29px;font-weight:900;letter-spacing:-2px;color:#6946dc}
+.logo span{color:#222}
+header button{border:0;background:#eee;padding:10px 15px;border-radius:20px}
+nav{display:flex;justify-content:space-around;background:white;padding:14px;border-bottom:1px solid #eee}
+nav a{color:#666;text-decoration:none;font-size:14px}
+nav a:first-child{color:#6946dc;font-weight:bold}
+main{max-width:550px;margin:auto;padding:14px}
+.welcome{padding:18px 4px}
+.welcome h2{margin:0 0 7px}
+.welcome p{color:#777;margin:0}
+.create,.post{background:white;border-radius:15px;padding:17px;margin-bottom:16px}
+.create{border:1px solid #e7e2fa}
+.create button{width:100%;padding:13px;background:#6946dc;color:white;border:0;border-radius:10px;font-weight:bold;font-size:15px}
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.avatar{width:39px;height:39px;border-radius:50%;background:#e9e2ff;color:#6946dc;display:grid;place-items:center;font-weight:bold}
+.meta{font-size:14px;font-weight:bold}
+.time{font-size:12px;color:#888;margin-top:4px}
+.post h3{font-size:18px;margin:10px 0}
+.post p{color:#555;line-height:1.5}
+.tag{color:#6946dc;font-size:12px;font-weight:bold}
+.options{display:grid;gap:9px;margin-top:15px}
+.option{padding:13px;border:1px solid #ddd;background:white;border-radius:10px;text-align:left;font-size:14px;position:relative;overflow:hidden}
+.option.selected{border:2px solid #6946dc;color:#6946dc;font-weight:bold}
+.option:disabled{color:#333;opacity:1}
+.result{position:absolute;left:0;top:0;height:100%;background:#eee5ff;z-index:0}
+.option span{position:relative;z-index:1}
+.vote{width:100%;margin-top:13px;padding:13px;border:0;border-radius:10px;background:#6946dc;color:white;font-weight:bold;font-size:15px}
+.vote:disabled{background:#aaa}
+.results{font-size:12px;color:#777;margin-top:10px}
+footer{text-align:center;color:#999;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">OPIN<span>.</span></div>
+<button>☰</button>
+</header>
+<nav>
+<a href="#">Home</a>
+<a href="#">Explore</a>
+<a href="#">Categories</a>
+<a href="#">Profile</a>
+</nav>
+<main>
+<section class="welcome">
+<h2>What's your OPIN?</h2>
+<p>Discover what people really think.</p>
+</section>
+
+<section class="create">
+<button onclick="alert('Post creation is coming next!')">＋ Create an OPIN</button>
+</section>
+
+<div id="feed"></div>
+</main>
+<footer>OPIN © 2026 · Your opinion. Your perspective.</footer>
+
+<script>
+const posts=[
+{
+user:"OPIN Community",
+time:"2 hours ago",
+category:"MOVIES",
+question:"Would you watch a movie based on its trailer alone?",
+description:"Imagine your favourite actor has a new movie releasing this weekend.",
+options:["Definitely yes","Depends on reviews","No, I decide later"],
+votes:[45,35,20]
+},
+{
+user:"Rahul",
+time:"5 hours ago",
+category:"TECHNOLOGY",
+question:"Which smartphone would you choose?",
+description:"If both phones were available at the same price, what would you pick?",
+options:["iPhone","Samsung","Google Pixel"],
+votes:[50,30,20]
+}
+];
+
+function render(){
+const feed=document.getElementById("feed");
+feed.innerHTML="";
+posts.forEach((p,i)=>{
+const voted=localStorage.getItem("opin_vote_"+i);
+let total=p.votes.reduce((a,b)=>a+b,0);
+let html=`
+<article class="post">
+<div class="posthead">
+<div class="avatar">${p.user[0]}</div>
+<div><div class="meta">${p.user}</div><div class="time">${p.time}</div></div>
+</div>
+<div class="tag">${p.category}</div>
+<h3>${p.question}</h3>
+<p>${p.description}</p>
+<div class="options">`;
+p.options.forEach((o,j)=>{
+let percent=Math.round(p.votes[j]/total*100);
+html+=`<button class="option ${voted==j?'selected':''}" ${voted!==null?'disabled':''} onclick="selectOption(${i},${j})">
+${voted!==null?`<div class="result" style="width:${percent}%"></div>`:''}
+<span>${o} ${voted!==null?'<b>'+percent+'%</b>':''}</span>
+</button>`;
+});
+html+=`</div>
+<button class="vote" ${voted===null?'':'disabled'} onclick="vote(${i})">
+${voted===null?'OPIN':'✓ OPIN submitted'}
+</button>
+${voted!==null?`<div class="results">${total} opinions · Results revealed</div>`:''}
+</article>`;
+feed.innerHTML+=html;
+});
+}
+let selected={};
+function selectOption(i,j){selected[i]=j;render(); }
+function vote(i){
+if(selected[i]===undefined){alert("Please select an option first.");return;}
+posts[i].votes[selected[i]]++;
+localStorage.setItem("opin_vote_"+i,selected[i]);
+render();
+}
+render();
+</script>
+</body>
+</html>
