@@ -39,6 +39,40 @@ main{max-width:550px;margin:auto;padding:14px}
 .vote:disabled{background:#aaa}
 .results{font-size:12px;color:#777;margin-top:10px}
 footer{text-align:center;color:#999;padding:25px;font-size:12px}
+  .popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup.show {
+  display: flex;
+}
+
+.popup-content {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.popup-content button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  font-size: 17px;
+}
 </style>
 </head>
 <body>
@@ -59,9 +93,22 @@ footer{text-align:center;color:#999;padding:25px;font-size:12px}
 </section>
 
 <section class="create">
-<button onclick="alert('Post creation is coming next!')">＋ Create an OPIN</button>
+<button onclick="openCreateMenu()">+ Create an OPIN</button>
 </section>
+<div id="createMenu" class="popup">
+  <div class="popup-content">
+    <h2>Create an OPIN</h2>
+    <p>What would you like to share?</p>
 
+    <button onclick="chooseType('Photo')">📷 Photo</button>
+
+    <button onclick="chooseType('Video')">🎥 Video</button>
+
+    <button onclick="chooseType('Situation')">💬 Situation</button>
+
+    <button onclick="closeCreateMenu()">Cancel</button>
+  </div>
+</div>
 <div id="feed"></div>
 </main>
 <footer>OPIN © 2026 · Your opinion. Your perspective.</footer>
